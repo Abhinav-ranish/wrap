@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>RealSenseID × Model Y</title>
+<style>
+:root{--bg:#070a14;--fg:#f5f7ff;--muted:#8b93ab;--brand:#0fa36b;--brand-l:#1aea9b;--brand-d:#06462e;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100svh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+.aura{position:fixed;inset:-20%;background:radial-gradient(40% 35% at 50% 55%,color-mix(in srgb,var(--brand) 35%,transparent),transparent 70%);filter:blur(30px);z-index:0;transition:background .6s}
+main{position:relative;z-index:1;width:min(1100px,100%);padding:48px 16px 40px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);opacity:0;animation:fade .8s .2s forwards}
+h1{margin:0;font-size:clamp(30px,5.4vw,58px);line-height:1.04;letter-spacing:-.03em;text-align:center;font-weight:800;opacity:0;animation:fade .8s .35s forwards}
+h1 span{background:linear-gradient(90deg,var(--brand-l),var(--brand),var(--brand-l));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 4s linear infinite}
+.stage{position:relative;width:100%;border-radius:24px;overflow:hidden;box-shadow:0 40px 120px -30px color-mix(in srgb,var(--brand) 55%,transparent),0 0 0 1px rgba(255,255,255,.06);cursor:grab;touch-action:pan-y;opacity:0;animation:fade .9s .5s forwards}
+.stage:active{cursor:grabbing}
+.stage svg{display:block;width:100%;height:auto}
+.hint{position:absolute;right:16px;top:14px;font-size:12px;color:rgba(255,255,255,.7);background:rgba(0,0,0,.35);backdrop-filter:blur(6px);padding:6px 10px;border-radius:999px;transition:opacity .5s}
+.controls{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;opacity:0;animation:fade .8s .8s forwards}
+.group{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:5px}
+.group label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 8px}
+button{font:inherit;font-size:13px;color:var(--fg);background:transparent;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .2s,transform .1s}
+button:hover{background:rgba(255,255,255,.08)}button:active{transform:scale(.96)}
+button[aria-pressed=true]{background:var(--fg);color:#0b1020}
+.sw{width:26px;height:26px;padding:0;border:2px solid transparent}
+.sw[aria-pressed=true]{border-color:var(--fg);background:inherit}
+.cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px;opacity:0;animation:fade .8s 1s forwards}
+.cta a{display:inline-block;background:linear-gradient(135deg,var(--brand-l),var(--brand));color:#fff;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:999px;box-shadow:0 10px 40px -10px var(--brand);transition:transform .2s}
+.cta a:hover{transform:translateY(-2px)}
+.cta p{margin:0;color:var(--muted);font-size:14px;text-align:center;max-width:520px;line-height:1.5}
+footer{position:relative;z-index:1;color:#565e78;font-size:12px;padding:0 16px 28px;text-align:center}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes sheen{to{background-position:-200% 0}}
+@keyframes shineLoop{0%,75%{transform:translateX(-200px) skewX(-20deg)}100%{transform:translateX(760px) skewX(-20deg)}}
+
+@keyframes drive { 0% { transform: translateX(-120%); } 55% { transform: translateX(4%); } 70% { transform: translateX(-1%); } 100% { transform: translateX(0); } }
+@keyframes wrap { 0%,40% { clip-path: inset(0 100% 0 0); } 85%,100% { clip-path: inset(0 0 0 0); } }
+@keyframes shine { 0% { transform: translateX(-200px) skewX(-20deg); } 100% { transform: translateX(760px) skewX(-20deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes road { to { transform: translateX(-80px); } }
+@keyframes rise { 0%,70% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+@keyframes twinkle { 0%,100% { opacity: .15; } 50% { opacity: .9; } }
+@keyframes beam { 0%,55% { opacity: 0; } 75%,100% { opacity: .55; } }
+.car { animation: drive 2.6s cubic-bezier(.2,.8,.2,1) both; }
+.wrapfill { animation: wrap 3.2s ease-in-out both; }
+.shine { animation: shine 1.1s ease-in-out 3.3s both; }
+.wheel { transform-box: fill-box; transform-origin: center; animation: spin .5s linear 4 both; }
+.dash { animation: road .6s linear 4; }
+.logo { animation: rise 3.4s ease-out both; }
+.star { animation: twinkle 3s ease-in-out infinite; }
+.beam { animation: beam 3s ease-out both; }
+
+.shine{animation:shine 1.1s ease-in-out 3.3s both, shineLoop 5s ease-in-out 4.4s infinite}
+.finish-matte .shine{display:none}
+.finish-matte .wrapfill{filter:saturate(.8) brightness(.92)}
+.finish-satin .shine{opacity:.12}
+.finish-chrome .wrapfill{filter:saturate(1.25) contrast(1.15)}
+.lights-off .beam{display:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+@media (max-width:560px){main{padding-top:32px}.group label{display:none}}
+</style>
+</head>
+<body>
+<div class="aura" id="aura"></div>
+<main>
+  <div class="eyebrow">A mockup, made for you</div>
+  <h1>Your next billboard<br>is a <span>RealSenseID</span> Model Y.</h1>
+  <div class="stage" id="stage">      <svg id="hero" viewBox="0 0 600 300" width="100%" style="display:block" role="img" aria-label="A white Tesla Model Y wrapped in RealSenseID's colors">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset=".7" stop-color="#1a2342"/><stop offset="1" stop-color="#2a2f4a"/></linearGradient>
+          <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1aea9b"/><stop offset=".55" stop-color="#0fa36b"/><stop offset="1" stop-color="#06462e"/></linearGradient>
+          <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dce3"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4766"/><stop offset="1" stop-color="#111827"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1aea9b" stop-opacity=".45"/><stop offset="1" stop-color="#1aea9b" stop-opacity="0"/></radialGradient>
+          <linearGradient id="beamg" x1="0" x2="1"><stop offset="0" stop-color="#fffbe6" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></linearGradient>
+          <clipPath id="body"><path d="M58 210 C54 188 62 172 88 166 L180 152 C210 140 240 112 280 98 C330 82 404 82 448 96 C488 110 520 136 542 152 C558 162 564 178 562 196 L560 212 L60 214 Z"/></clipPath>
+        </defs>
+        <rect width="600" height="300" fill="url(#sky)"/>
+        <!-- stars -->
+        <g fill="#fff">
+          <circle class="star" cx="60" cy="40" r="1.3"/><circle class="star" cx="140" cy="72" r="1" style="animation-delay:.6s"/><circle class="star" cx="250" cy="30" r="1.4" style="animation-delay:1.2s"/>
+          <circle class="star" cx="380" cy="56" r="1" style="animation-delay:.3s"/><circle class="star" cx="470" cy="28" r="1.3" style="animation-delay:1.8s"/><circle class="star" cx="545" cy="70" r="1" style="animation-delay:.9s"/>
+        </g>
+        <!-- skyline -->
+        <path fill="#141b33" d="M0 214 V170 h30 v-24 h22 v34 h26 v-58 h18 v58 h30 v-30 h24 v-20 h12 v50 h34 v-72 l10 -14 l10 14 v72 h26 v-40 h30 v40 h22 v-62 h28 v62 h24 v-28 h36 v28 h20 v-84 h8 v-10 h6 v10 h8 v84 h30 v-46 h26 v46 h24 v-30 h28 v30 h32 v44 Z"/>
+        <ellipse cx="310" cy="236" rx="290" ry="40" fill="url(#glow)"/>
+        <!-- road -->
+        <rect y="226" width="600" height="74" fill="#151a2c"/>
+        <g class="dash" fill="#3a4262"><rect x="0" y="262" width="40" height="4" rx="2"/><rect x="80" y="262" width="40" height="4" rx="2"/><rect x="160" y="262" width="40" height="4" rx="2"/><rect x="240" y="262" width="40" height="4" rx="2"/><rect x="320" y="262" width="40" height="4" rx="2"/><rect x="400" y="262" width="40" height="4" rx="2"/><rect x="480" y="262" width="40" height="4" rx="2"/><rect x="560" y="262" width="40" height="4" rx="2"/><rect x="640" y="262" width="40" height="4" rx="2"/></g>
+
+        <g class="car">
+          <polygon class="beam" points="62,192 -60,170 -60,236" fill="url(#beamg)"/>
+          <ellipse cx="310" cy="226" rx="250" ry="9" fill="#000" opacity=".45"/>
+          <!-- body: white paint first -->
+          <path d="M58 210 C54 188 62 172 88 166 L180 152 C210 140 240 112 280 98 C330 82 404 82 448 96 C488 110 520 136 542 152 C558 162 564 178 562 196 L560 212 L60 214 Z" fill="url(#paint)"/>
+          <!-- the wrap paints across -->
+          <g clip-path="url(#body)">
+            <g class="wrapfill">
+              <rect x="40" y="78" width="540" height="130" fill="url(#brand)"/>
+              <path d="M40 200 C180 170 320 214 580 150 L580 220 L40 220 Z" fill="#0b744c" opacity=".55"/>
+              <circle cx="470" cy="120" r="70" fill="#2ceca3" opacity=".18"/>
+            </g>
+            <rect class="shine" x="0" y="80" width="60" height="150" fill="#fff" opacity=".28"/>
+          </g>
+          <!-- windows -->
+          <path d="M226 148 C250 126 272 110 304 102 L424 100 C456 108 488 128 508 148 Z" fill="url(#glass)"/>
+          <path d="M370 100 L366 148" stroke="#0b1020" stroke-width="4"/>
+          <path d="M244 142 C266 124 284 112 310 106 L344 105" stroke="#ffffff" stroke-opacity=".25" stroke-width="3" fill="none"/>
+          <!-- details -->
+          <path d="M86 186 L120 182" stroke="#e8f8ff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M548 176 L560 178" stroke="#ff4d5e" stroke-width="5" stroke-linecap="round"/>
+          <path d="M234 160 L238 206 M372 158 L372 206" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/>
+          <!-- name on the doors -->
+          <g class="logo">
+            <text x="309" y="190" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="32" font-weight="800" letter-spacing="-0.5" fill="#ffffff">RealSenseID</text>
+            <text x="309" y="205" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1.6" fill="#dafcef">FACIAL AUTHENTICATION AI</text>
+          </g>
+          <!-- wheels -->
+          <circle cx="160" cy="214" r="36" fill="#0e1220"/><g><circle cx="160" cy="214" r="30" fill="#0b0d14"/><g class="wheel"><circle cx="160" cy="214" r="19" fill="#2c3245"/><path d="M160 196 V232 M142 214 H178 M147 201 L173 227 M173 201 L147 227" stroke="#8b93ab" stroke-width="3"/></g><circle cx="160" cy="214" r="5" fill="#c9cfdf"/></g>
+          <circle cx="458" cy="214" r="36" fill="#0e1220"/><g><circle cx="458" cy="214" r="30" fill="#0b0d14"/><g class="wheel"><circle cx="458" cy="214" r="19" fill="#2c3245"/><path d="M458 196 V232 M440 214 H476 M445 201 L471 227 M471 201 L445 227" stroke="#8b93ab" stroke-width="3"/></g><circle cx="458" cy="214" r="5" fill="#c9cfdf"/></g>
+        </g>
+        <text x="24" y="288" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" letter-spacing="1.5" fill="#7f88a8">REALSENSEID × MODEL Y · BAY AREA</text>
+      </svg>
+<div class="hint" id="hint">Drag the car to drive it</div></div>
+  <div class="controls">
+    <div class="group" role="group" aria-label="Finish"><label>Finish</label>
+      <button data-finish="gloss" aria-pressed="true">Gloss</button><button data-finish="satin" aria-pressed="false">Satin</button><button data-finish="matte" aria-pressed="false">Matte</button><button data-finish="chrome" aria-pressed="false">Chrome</button>
+    </div>
+    <div class="group" role="group" aria-label="Colorway"><label>Colorway</label>
+      <button class="sw" data-way="brand" aria-pressed="true" title="Brand" style="background:linear-gradient(135deg,#1aea9b,#06462e)"></button>
+      <button class="sw" data-way="midnight" aria-pressed="false" title="Midnight" style="background:linear-gradient(135deg,#2b2f3d,#07080c)"></button>
+      <button class="sw" data-way="pearl" aria-pressed="false" title="Pearl" style="background:linear-gradient(135deg,#ffffff,#cfd3dc)"></button>
+      <button class="sw" data-way="split" aria-pressed="false" title="Split" style="background:linear-gradient(135deg,#0fa36b 50%,#0b0d14 50%)"></button>
+    </div>
+    <div class="group"><button id="lights" aria-pressed="true">Lights</button><button id="replay">Replay</button></div>
+  </div>
+  <div class="cta">
+    <a href="mailto:abhinav@tryada.app?subject=wrap%20it%20(RealSenseID)">Reply “wrap it”</a>
+    <p>Full wrap on my daily driver, photos and clips for your channels, flexible terms. Reply and I'll send routes, mileage and wrap-shop details.</p>
+  </div>
+</main>
+<footer>Mockup by Abhinav · concept only, not affiliated with RealSenseID</footer>
+<script>
+(() => {
+  const svg = document.getElementById('hero'), stage = document.getElementById('stage');
+  const car = svg.querySelector('.car'), wheels = [...svg.querySelectorAll('.wheel')], dash = svg.querySelector('.dash');
+  const stops = [...svg.querySelectorAll('#brand stop')], orig = stops.map(s => s.getAttribute('stop-color'));
+  const ways = { brand: orig, midnight: ['#3a3f52', '#1a1d27', '#06070b'], pearl: ['#ffffff', '#e9ecf2', '#b9bfcc'], split: [orig[1], orig[1], '#0b0d14'] };
+  const chrome = c => ['#ffffff', c[1], '#1b1e27'];
+  let way = 'brand', finish = 'gloss';
+  const texts = [...svg.querySelectorAll('.logo text')], tOrig = texts.map(t => t.getAttribute('fill'));
+  const paint = () => { const c = ways[way]; const s = finish === 'chrome' ? chrome(c) : c; stops.forEach((st, i) => st.setAttribute('stop-color', s[i]));
+    texts.forEach((t, i) => t.setAttribute('fill', way === 'pearl' ? (i ? '#4a5270' : '#0b1020') : tOrig[i])); };
+  const press = (sel, el) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', b === el));
+  document.querySelectorAll('[data-finish]').forEach(b => b.onclick = () => { finish = b.dataset.finish; svg.classList.remove('finish-gloss', 'finish-satin', 'finish-matte', 'finish-chrome'); svg.classList.add('finish-' + finish); press('[data-finish]', b); paint(); });
+  document.querySelectorAll('[data-way]').forEach(b => b.onclick = () => { way = b.dataset.way; press('[data-way]', b); paint(); });
+  const lights = document.getElementById('lights');
+  lights.onclick = () => { const on = lights.getAttribute('aria-pressed') !== 'true'; lights.setAttribute('aria-pressed', on); svg.classList.toggle('lights-off', !on); };
+  document.getElementById('replay').onclick = () => { x = 0; svg.getAnimations({ subtree: true }).forEach(a => { a.cancel(); a.play(); }); [car, ...wheels].forEach(e => e.style.transform = ''); car.style.animation = ''; wheels.forEach(w => w.style.animation = ''); };
+  // drag to drive
+  let x = 0, start = null, base = 0, rot = 0;
+  const vb = () => 600 / stage.getBoundingClientRect().width;
+  stage.addEventListener('pointerdown', e => { start = e.clientX; base = x; stage.setPointerCapture(e.pointerId); car.style.animation = 'none'; wheels.forEach(w => w.style.animation = 'none'); document.getElementById('hint').style.opacity = 0; });
+  stage.addEventListener('pointermove', e => {
+    if (start === null) return;
+    const nx = Math.max(-260, Math.min(140, base + (e.clientX - start) * vb()));
+    rot += (nx - x) / (2 * Math.PI * 30) * 360; x = nx;
+    car.style.transform = `translateX(${x}px)`; wheels.forEach(w => w.style.transform = `rotate(${rot}deg)`);
+    if (dash) dash.style.transform = `translateX(${(-x * 0.6) % 80}px)`;
+  });
+  const end = () => { start = null; };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+})();
+</script>
+</body>
+</html>
