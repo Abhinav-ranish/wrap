@@ -151,7 +151,9 @@ footer{position:relative;z-index:1;color:#565e78;font-size:12px;padding:0 16px 2
   const ways = { brand: orig, midnight: ['#3a3f52', '#1a1d27', '#06070b'], pearl: ['#ffffff', '#e9ecf2', '#b9bfcc'], split: [orig[1], orig[1], '#0b0d14'] };
   const chrome = c => ['#ffffff', c[1], '#1b1e27'];
   let way = 'brand', finish = 'gloss';
-  const paint = () => { const c = ways[way]; const s = finish === 'chrome' ? chrome(c) : c; stops.forEach((st, i) => st.setAttribute('stop-color', s[i])); };
+  const texts = [...svg.querySelectorAll('.logo text')], tOrig = texts.map(t => t.getAttribute('fill'));
+  const paint = () => { const c = ways[way]; const s = finish === 'chrome' ? chrome(c) : c; stops.forEach((st, i) => st.setAttribute('stop-color', s[i]));
+    texts.forEach((t, i) => t.setAttribute('fill', way === 'pearl' ? (i ? '#4a5270' : '#0b1020') : tOrig[i])); };
   const press = (sel, el) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', b === el));
   document.querySelectorAll('[data-finish]').forEach(b => b.onclick = () => { finish = b.dataset.finish; svg.classList.remove('finish-gloss', 'finish-satin', 'finish-matte', 'finish-chrome'); svg.classList.add('finish-' + finish); press('[data-finish]', b); paint(); });
   document.querySelectorAll('[data-way]').forEach(b => b.onclick = () => { way = b.dataset.way; press('[data-way]', b); paint(); });
